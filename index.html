@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>NUCLEAR REACTOR SIMULATOR</title>
+    <link rel="stylesheet" href="console.css" />
+  </head>
+  <body>
+    <main id="stage">
+      <canvas
+        id="screen"
+        width="1600"
+        height="940"
+        aria-label="Nuclear reactor simulator. Three live displays above the operator desk."
+      ></canvas>
+      <div id="actions"></div>
+      <p id="load">Starting the control room…</p>
+    </main>
+    <dialog id="popup"><div id="content"></div></dialog>
+    <div id="lab" hidden>
+      <button id="back">Return to control room</button
+      ><iframe id="explorer" title="Explore the 3D reactor"></iframe>
+    </div>
+    <div class="read" aria-live="polite" id="announce"></div>
+    <script src="engine.js"></script>
+    <script src="room.js"></script>
+  </body>
+</html>

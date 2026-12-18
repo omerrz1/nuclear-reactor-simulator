@@ -1,0 +1,287 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NUCLEAR REACTOR SIMULATOR</title><style>
+*{box-sizing:border-box}html{background:#e9eff1;color:#183344;font:17px/1.65 system-ui,sans-serif}body{margin:auto;max-width:1080px;padding:clamp(22px,6vw,80px);background:white;border-top:9px solid #12616d}
+h1,h2,h3{color:#122b42;line-height:1.13;text-wrap:balance}h1{font-size:clamp(2.2rem,6.45vw,4.8rem);letter-spacing:-.045em;margin:18px 0 14px}h2{margin:2.1em 0 .7em;padding-top:.7em;border-top:2px solid #afc2c9;font-size:1.78rem}h3{font-size:1.25rem;margin-top:1.6em}a{color:#065d70;text-underline-offset:.2em}.source{color:#116472;font:600 13px/1.5 monospace;letter-spacing:.11em}h1+p{font-size:1.22rem;margin:0 0 14px}h1+p+p{font-weight:600;margin:0 0 28px}li{margin:.36em 0}blockquote{margin:1.45em 0;padding:12px 20px;background:#eff6f6;border-left:4px solid #28757a;font-size:.94em}blockquote p{margin:0}.figure{margin:1.8rem 0 .55rem}img{width:100%;height:auto;display:block}p.caption{color:#355869;font-size:.92rem;line-height:1.5;margin:0 0 1.6em}p.caption em{font-style:normal}p.caption::first-line{font-weight:540}
+.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}tr:nth-child(even){background:#f3f7f8}th{background:#18374c;color:white;text-align:left}th,td{padding:10px 14px;border-bottom:1px solid #c8d5d9;vertical-align:top}code{font-size:.94em;color:#145566}col{width:auto!important}
+@media(max-width:580px){html{font-size:16px}h1{font-size:clamp(1.75rem,8.4vw,2.2rem)}th,td{padding:8px}}
+@media print{html{font-size:11pt;background:#fff}body{padding:0}h2,h3,.figure{break-after:avoid}table,tr,.caption{break-inside:avoid}a{text-decoration:none}}
+</style></head><body><div class="source">NORTHSTAR &nbsp; / &nbsp; UNIT 01 &emsp; EDUCATIONAL MODEL</div><h1 id="nuclear-reactor-simulator">NUCLEAR REACTOR SIMULATOR</h1>
+<p><strong>Pressurised water reactor (PWR) · Model description and laboratory guide</strong></p>
+<p><a href="index.html">Open the simulator</a> · <a href="explore.html">View the 3D sections</a></p>
+<p>Why does steam output keep changing after fission power has levelled off? This simulator lets you observe the delay between energy release in the fuel, heat transport by the primary coolant and steam production in the secondary circuit.</p>
+<blockquote>
+<p><strong>Scope.</strong> This educational model uses dimensionless indices and illustrative response times. A core thermal index of 46% does not specify a temperature in °C. The model cannot predict plant behaviour, establish operating limits or provide operator training.</p>
+</blockquote>
+<p class="figure"><img src="screenshots/control-room.jpg" alt="Manual mode showing the power and steam traces, reactor vessel, steam generator and model inputs" /></p>
+<p class="caption"><em>Figure 1. Initial conditions in manual mode. Fission power and steam output both read 50%, so the orange and blue traces overlap. The central view follows the primary coolant through the reactor vessel and steam generator.</em></p>
+<h2 id="1-running-the-model">1. Running the model</h2>
+<ol type="1">
+<li>Extract the entire ZIP archive. Keep the files and the screenshots directory together.</li>
+<li>Open <strong>index.html</strong> in a current browser. The simulation starts in <strong>Manual mode</strong>. No installation, build step or web server is required.</li>
+<li>Select <strong>Pause</strong> to inspect the initial values. Select <strong>Resume</strong> to continue. The simulation clock also stops while the guide, event log or 3D viewer is open.</li>
+<li>Select <strong>New session</strong> and then <strong>Manual mode</strong> to restore initial conditions and clear the event record.</li>
+</ol>
+<p>The simulator and illustrations work offline. Only the external references require a connection. On a narrow screen, scroll below the displays to reach the input panels.</p>
+<h2 id="2-interpreting-the-measurements">2. Interpreting the measurements</h2>
+<p>The left panel plots the last 35 seconds of model time. The newest sample appears on the right at 0 s. The two traces share a 0–100% scale, but they represent different quantities. Initial history is filled with the starting values.</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Display</th>
+<th>Interpretation</th>
+<th style="text-align: right;">Initial value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fission power</td>
+<td>Relative rate of energy release from fission, shown in orange</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr class="even">
+<td>Steam output</td>
+<td>Relative rate of secondary steam production, shown in blue</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr class="odd">
+<td>Core thermal index</td>
+<td>Model variable representing the balance between heat input and removal</td>
+<td style="text-align: right;">46%</td>
+</tr>
+<tr class="even">
+<td>Primary flow</td>
+<td>Relative circulation through the primary circuit</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr class="odd">
+<td>Rod withdrawal</td>
+<td>Fraction of the simulated rod travel measured from full insertion</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr class="even">
+<td>Pump speed setting</td>
+<td>Shared speed command for active coolant pumps</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr class="odd">
+<td>Feedwater setting</td>
+<td>Relative secondary water supply command</td>
+<td style="text-align: right;">100%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Input versus response.</strong> The rod slider sets a requested position. The <strong>OUT</strong> readout follows the moving rods. Similarly, changing pump speed changes the command immediately, while primary flow approaches its new value over time. Use the readouts to distinguish these effects.</p>
+<h2 id="3-physical-interpretation">3. Physical interpretation</h2>
+<h3 id="reactor-pressure-vessel-and-fuel-assemblies">Reactor pressure vessel and fuel assemblies</h3>
+<p>Select <strong>Explore 3D</strong> and then <strong>Reactor core</strong>. The reactor pressure vessel encloses the fuel assemblies and the pressurised primary water. Each fuel rod contains ceramic uranium dioxide (UO₂) pellets inside zirconium-alloy cladding. Heat passes from the fuel through the cladding into water flowing between the rods.</p>
+<p>Control rods contain neutron-absorbing material. The independent <strong>Fuel rod</strong> view shows the fuel and cladding. Drag the cutaway slider to expose the pellet stack.</p>
+<p class="figure"><img src="screenshots/reactor.jpg" alt="Section through the reactor pressure vessel with labelled fuel rods and coolant connections" /></p>
+<p class="caption"><em>Figure 2. Reactor pressure vessel. The drive mechanisms above the vessel head move the control rods. The fuel assemblies remain in the core.</em></p>
+<h3 id="neutron-transport-and-moderation">Neutron transport and moderation</h3>
+<p>Select <strong>Neutrons</strong>. The water acts as both coolant and moderator. Scattering from hydrogen nuclei can reduce a neutron’s kinetic energy. Neutrons can cross the cladding and enter a pellet. Absorption by uranium-235 may induce fission.</p>
+<ul>
+<li><strong>First startup</strong> illustrates a neutron emitted by a separate source in the core.</li>
+<li><strong>Running</strong> follows one neutron from a fission event in one fuel rod to another rod.</li>
+<li><strong>Capture</strong> illustrates absorption without a further fission event.</li>
+</ul>
+<p>Use <strong>Birth</strong>, <strong>Water</strong>, <strong>Entry</strong> and <strong>Result</strong> to pause at each stage. The path is illustrative. The number of collisions, particle sizes and travel times do not represent calculated trajectories.</p>
+<p class="figure"><img src="screenshots/neutron-path.jpg" alt="Illustrated neutron path between two fuel rods at the point of entry through the cladding" /></p>
+<p class="caption"><em>Figure 3. Neutron transport. The highlighted path crosses the moderator and the cladding of fuel rod B. It represents one possible history among many.</em></p>
+<h3 id="steam-generator-and-heat-transfer">Steam generator and heat transfer</h3>
+<p>Select <strong>Steam</strong> and compare <strong>Reactor water</strong> with <strong>Steam side</strong>. In a PWR, pressurised primary water flows inside the U-tubes. Separate secondary water receives heat through the tube walls and boils at lower pressure. Separators and dryers remove liquid droplets from the rising steam. The model ends at the steam outlet.</p>
+<p class="figure"><img src="screenshots/steam-generator.jpg" alt="Steam generator cutaway with the U-tube bundle, separators and outlet" /></p>
+<p class="caption"><em>Figure 4. Steam generator. Trace the primary inlet and return at the bottom. The secondary steam outlet is at the top.</em></p>
+<p>Drag to rotate a model and scroll or pinch to zoom. <strong>Reset view</strong> restores the viewing angle. <strong>Return to control room</strong> resumes the session. The 3D illustrations run independently of the control-room state.</p>
+<h2 id="4-observing-a-transient">4. Observing a transient</h2>
+<p>A transient is the interval during which model variables change after a disturbance. The following comparison isolates the effect of one input.</p>
+<ol type="1">
+<li>Start a new manual session. Leave both pumps and the feedwater setting unchanged.</li>
+<li>Change the rod withdrawal setting once. Observe the requested position, the <strong>OUT</strong> reading and the two traces.</li>
+<li>Pause after the traces have separated. Record fission power, steam output and the core thermal index at the same instant.</li>
+<li>Resume until the readings settle. Compare the time taken for each trace to approach its new level.</li>
+</ol>
+<p><strong>Observation.</strong> The model changes fission power before steam output. The thermal index integrates the difference between the heat supplied and the heat removed. This intermediate variable produces a lag in the steam response. The magnitude of the lag depends on the illustrative time constants in the source code.</p>
+<h3 id="controlled-response-test">Controlled response test</h3>
+<p>Select <strong>Run response test</strong> and <strong>Begin test</strong>. Each stage requires steam output to remain in the specified band continuously, with the thermal index below 80%. Leaving either range resets the observation interval. The right-hand clock shows the remaining time.</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th style="text-align: right;">Steam output band</th>
+<th style="text-align: right;">Continuous interval</th>
+<th style="text-align: right;">Time limit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Demand increase</td>
+<td style="text-align: right;">60–70%</td>
+<td style="text-align: right;">8 s</td>
+<td style="text-align: right;">65 s</td>
+</tr>
+<tr class="even">
+<td>Pump disturbance</td>
+<td style="text-align: right;">30–40%</td>
+<td style="text-align: right;">10 s</td>
+<td style="text-align: right;">60 s</td>
+</tr>
+<tr class="odd">
+<td>Demand recovery</td>
+<td style="text-align: right;">75–85%</td>
+<td style="text-align: right;">12 s</td>
+<td style="text-align: right;">75 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>During the second stage, the model interrupts pump B for nine seconds. The event log records when it becomes available again. The switch remains off until selected. The summary records the number of completed stages, elapsed time and final steam output.</p>
+<p class="figure"><img src="screenshots/response-test.jpg" alt="Response test showing the orange fission power trace leading the blue steam output trace" /></p>
+<p class="caption"><em>Figure 5. Demand increase. Fission power has reached 70% while steam output is still approaching it. The traces separate because the two model variables respond at different rates.</em></p>
+<h3 id="shutdown-transient">Shutdown transient</h3>
+<p>In manual mode, <strong>Trip</strong> initiates a simulated shutdown. Rod withdrawal falls towards zero, fission power decreases, and residual heat removal continues. The <strong>Reset</strong> control becomes available when the model has cooled and the rod and power readings have fallen sufficiently. Reset leaves the rods inserted. During a response test, a trip ends the test.</p>
+<p class="figure"><img src="screenshots/shutdown.jpg" alt="Simulated shutdown showing falling fission power and remaining steam output" /></p>
+<p class="caption"><em>Figure 6. Early shutdown response. The orange trace has fallen sharply while steam output is still close to its initial value. The simplified residual heating term is not a calculated radioactive decay curve.</em></p>
+<h2 id="5-controls-and-data-recording">5. Controls and data recording</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Control</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pump A and Pump B</td>
+<td>Switch each simulated primary pump independently. Keyboard shortcuts are A and B.</td>
+</tr>
+<tr class="even">
+<td>Speed</td>
+<td>Change the shared pump speed setting by dragging the slider.</td>
+</tr>
+<tr class="odd">
+<td>Control rods</td>
+<td>Drag the slider or select Lower, 50% or Raise. The up and down arrow keys adjust the setting with the desk focused.</td>
+</tr>
+<tr class="even">
+<td>Feedwater</td>
+<td>Drag the dial vertically or use the −10 and +10 buttons.</td>
+</tr>
+<tr class="odd">
+<td>Pause and Resume</td>
+<td>Suspend or resume the model clock. Space works with the desk focused.</td>
+</tr>
+<tr class="even">
+<td>Trip</td>
+<td>Start a simulated shutdown. The keyboard shortcut is X.</td>
+</tr>
+<tr class="odd">
+<td>Event log</td>
+<td>Inspect the 20 most recent events in reverse chronological order.</td>
+</tr>
+<tr class="even">
+<td>Sound</td>
+<td>Enable or mute the optional audible indications.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a reproducible comparison, record the initial conditions and change one input per run. Copy this table into your notes. Read each row from a paused display. The event log records discrete changes and does not export a continuous data series.</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Model time (s)</th>
+<th style="text-align: right;">Rod withdrawal (%)</th>
+<th style="text-align: right;">Primary flow (%)</th>
+<th style="text-align: right;">Fission power (%)</th>
+<th style="text-align: right;">Thermal index (%)</th>
+<th style="text-align: right;">Steam output (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-model-assumptions-and-source-files">6. Model assumptions and source files</h2>
+<p>The program combines a single thermal state with first-order responses for power, circulation and steam output. Pump contributions are additive. A separate slowly changing term represents stored heat. The model does not solve neutron diffusion, fuel temperature distribution, pressure dynamics or two-phase fluid flow. A common percentage scale does not imply equal energy or mass flow. The test criteria are software parameters.</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>index.html</code>, <code>console.css</code></td>
+<td>Local entry point, layout and dialogue windows</td>
+</tr>
+<tr class="even">
+<td><code>engine.js</code></td>
+<td>State variables, response equations, test intervals and event logic</td>
+</tr>
+<tr class="odd">
+<td><code>room.js</code></td>
+<td>Instrument displays, control bindings, time history and animation</td>
+</tr>
+<tr class="even">
+<td><code>explore.html</code>, <code>app.js</code></td>
+<td>Rotatable hardware sections and neutron illustrations</td>
+</tr>
+<tr class="odd">
+<td><code>core.webp</code>, <code>steam.webp</code></td>
+<td>Equipment renders for the console</td>
+</tr>
+<tr class="even">
+<td><code>artwork/</code>, <code>booth.webp</code></td>
+<td>Blender source scripts and the original room background, retained for reference</td>
+</tr>
+<tr class="odd">
+<td><code>screenshots/</code></td>
+<td>Six figures used by both editions of this guide</td>
+</tr>
+</tbody>
+</table></div>
+<p>To inspect the model, open <strong>engine.js</strong> in a text editor. The function <code>begin()</code> sets initial conditions and <code>advance(dt)</code> updates the state. The function <code>telemetry()</code> in <strong>room.js</strong> draws the graph. Make a copy of the folder before editing. Save changes and reload <strong>index.html</strong> to test them.</p>
+<h3 id="troubleshooting">Troubleshooting</h3>
+<ul>
+<li><strong>Blank display or missing images.</strong> Extract the full folder before opening the HTML file. Check that the JavaScript and WebP files remain beside it.</li>
+<li><strong>The clock is stationary.</strong> Close open dialogues, return from the 3D viewer or select Resume. After a completed test, start a new session.</li>
+<li><strong>Only one trace is visible.</strong> Check the numerical readouts. At equilibrium the two traces can overlap.</li>
+<li><strong>The README shows raw Markdown.</strong> Open <strong>README.html</strong> to view the formatted text and figures in a browser.</li>
+</ul>
+<h2 id="7-scientific-references">7. Scientific references</h2>
+<p>The following sources explain the underlying physical concepts. The numerical model and its time constants are specific to this simulator.</p>
+<ul>
+<li>US Department of Energy, Office of Nuclear Energy. <a href="https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work">Nuclear 101 — How Does a Nuclear Reactor Work?</a></li>
+<li>US Nuclear Regulatory Commission. <a href="https://www.nrc.gov/education-regulatory-research/glossary/fission-fissioning">Fission</a> and <a href="https://www.nrc.gov/education-regulatory-research/glossary/chain-reaction">chain reaction</a>.</li>
+<li>US Nuclear Regulatory Commission. <a href="https://www.nrc.gov/reading-rm/basic-ref/glossary/neutron-source">Neutron source</a> and <a href="https://www.nrc.gov/education-regulatory-research/glossary/criticality">criticality</a>.</li>
+</ul>
+</body></html>
