@@ -12,18 +12,26 @@ Why does steam output keep changing after fission power has levelled off? This s
 
 *Figure 1. Initial conditions in manual mode. Fission power and steam output both read 50%, so the orange and blue traces overlap. The central view follows the primary coolant through the reactor vessel and steam generator.*
 
+## Coming soon
+
+Open the Coming soon tab in the control room to see what we plan to add.
+
+- Engineering optimisation to compare steam output at a fixed heat input.
+- A working steam turbine and generator model connected to the steam outlet.
+- A step-up transformer to show how voltage and current change before electricity reaches the grid.
+
 ## 1. Running the model
 
 1. Extract the entire ZIP archive. Keep the files and the screenshots directory together.
 2. Open **index.html** in a current browser. The simulation starts in **Manual mode**. No installation, build step or web server is required.
-3. Select **Pause** to inspect the initial values. Select **Resume** to continue. The simulation clock also stops while the guide, event log or 3D viewer is open.
+3. Select **Pause** to inspect the initial values. Select **Resume** to continue. The simulation clock also stops while the guide, event log, 3D viewer or Coming soon tab is open.
 4. Select **New session** and then **Manual mode** to restore initial conditions and clear the event record.
 
-The simulator and illustrations work offline. Only the external references require a connection. On a narrow screen, scroll below the displays to reach the input panels.
+The simulator and illustrations work offline. Only the external references require a connection. On a narrow screen, scroll below the displays to reach the controls.
 
 ## 2. Interpreting the measurements
 
-The left panel plots the last 35 seconds of model time. The newest sample appears on the right at 0 s. The two traces share a 0–100% scale, but they represent different quantities. Initial history is filled with the starting values.
+The graph on the left plots the last 35 seconds of model time. The newest sample appears on the right at 0 s. The two traces share a 0–100% scale, but they represent different quantities. Initial history is filled with the starting values.
 
 | Display | Interpretation | Initial value |
 |---|---|---:|
@@ -136,10 +144,10 @@ The program combines a single thermal state with first-order responses for power
 
 | File | Purpose |
 |---|---|
-| `index.html`, `console.css` | Local entry point, layout and dialogue windows |
+| `index.html`, `console.css`, `grid.svg` | Local entry point, layout and dialogue windows |
 | `engine.js` | State variables, response equations, test intervals and event logic |
 | `room.js` | Instrument displays, control bindings, time history and animation |
-| `explore.html`, `app.js` | Rotatable hardware sections and neutron illustrations |
+| `explore.html`, `explore.css`, `app.js` | Rotatable hardware sections and neutron illustrations |
 | `core.webp`, `steam.webp` | Equipment renders for the console |
 | `artwork/`, `booth.webp` | Blender source scripts and the original room background, retained for reference |
 | `screenshots/` | Six figures used by both editions of this guide |
@@ -149,7 +157,7 @@ To inspect the model, open **engine.js** in a text editor. The function `begin()
 ### Troubleshooting
 
 - **Blank display or missing images.** Extract the full folder before opening the HTML file. Check that the JavaScript and WebP files remain beside it.
-- **The clock is stationary.** Close open dialogues, return from the 3D viewer or select Resume. After a completed test, start a new session.
+- **The clock is stationary.** Close open dialogues, return to the control room or select Resume. After a completed test, start a new session.
 - **Only one trace is visible.** Check the numerical readouts. At equilibrium the two traces can overlap.
 - **The README shows raw Markdown.** Open **README.html** to view the formatted text and figures in a browser.
 

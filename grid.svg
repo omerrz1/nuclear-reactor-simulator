@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" fill="none">
+  <path stroke="#1b1b1b" d="M24.5 0v120m24-120v120m24-120v120m24-120v120M0 24.5h120m-120 24h120m-120 24h120m-120 24h120"/>
+  <path stroke="#303030" d="M.5 120V.5H120"/>
+  <path stroke="#777" d="M.5 6V.5H6M115 .5h5M.5 115v5"/>
+</svg>

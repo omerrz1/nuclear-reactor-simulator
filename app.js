@@ -558,7 +558,7 @@
     if (i === 4) trackUI(panel);
     else if (i === 1) {
       panel.innerHTML =
-        '<label for="reveal" class="row">Reveal fuel pellets <span id="amount"></span></label><input type="range" id="reveal" min="0" max="100"><div class="row" style="font-size:13px;color:#a4b5c1"><span>Sealed</span><span>Cut away</span></div><div id="tip"></div>';
+        '<label for="reveal" class="row">Reveal fuel pellets <span id="amount"></span></label><input type="range" id="reveal" min="0" max="100"><div class="row" style="font-size:13px;color:#bbbbbb"><span>Sealed</span><span>Cut away</span></div><div id="tip"></div>';
       el("tip").innerHTML = legend([
         [orange, "Heat moving out"],
         [aqua, "Water rising"],
@@ -635,6 +635,7 @@
     if (i !== 2 && i !== 4) select(0);
     else if (i === 2) detail(...stages[0].slice(1));
     shell(false);
+    $("aside").scrollTop = 0;
     window.scrollTo(0, 0);
   }
   order.forEach((i) => {
@@ -685,7 +686,7 @@
       b.style.left = left + "px";
       b.style.top = ty + "px";
       let end = d < 0 ? left + b.offsetWidth : left;
-      let col = i == focus ? mint : "#b2c9d5";
+      let col = i == focus ? "#ffffff" : "#bbbbbb";
       c.beginPath();
       c.moveTo(a, h);
       c.lineTo(end * 0.48 + a * 0.52, ty);

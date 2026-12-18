@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NUCLEAR REACTOR SIMULATOR</title><style>
-*{box-sizing:border-box}html{background:#e9eff1;color:#183344;font:17px/1.65 system-ui,sans-serif}body{margin:auto;max-width:1080px;padding:clamp(22px,6vw,80px);background:white;border-top:9px solid #12616d}
-h1,h2,h3{color:#122b42;line-height:1.13;text-wrap:balance}h1{font-size:clamp(2.2rem,6.45vw,4.8rem);letter-spacing:-.045em;margin:18px 0 14px}h2{margin:2.1em 0 .7em;padding-top:.7em;border-top:2px solid #afc2c9;font-size:1.78rem}h3{font-size:1.25rem;margin-top:1.6em}a{color:#065d70;text-underline-offset:.2em}.source{color:#116472;font:600 13px/1.5 monospace;letter-spacing:.11em}h1+p{font-size:1.22rem;margin:0 0 14px}h1+p+p{font-weight:600;margin:0 0 28px}li{margin:.36em 0}blockquote{margin:1.45em 0;padding:12px 20px;background:#eff6f6;border-left:4px solid #28757a;font-size:.94em}blockquote p{margin:0}.figure{margin:1.8rem 0 .55rem}img{width:100%;height:auto;display:block}p.caption{color:#355869;font-size:.92rem;line-height:1.5;margin:0 0 1.6em}p.caption em{font-style:normal}p.caption::first-line{font-weight:540}
-.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}tr:nth-child(even){background:#f3f7f8}th{background:#18374c;color:white;text-align:left}th,td{padding:10px 14px;border-bottom:1px solid #c8d5d9;vertical-align:top}code{font-size:.94em;color:#145566}col{width:auto!important}
+*{box-sizing:border-box}html{background:#efefef;color:#333333;font:17px/1.65 system-ui,sans-serif}body{margin:auto;max-width:1080px;padding:clamp(22px,6vw,80px);background:white;border-top:9px solid #616161}
+h1,h2,h3{color:#2b2b2b;line-height:1.13;text-wrap:balance}h1{font-size:clamp(2.2rem,6.45vw,4.8rem);letter-spacing:-.045em;margin:18px 0 14px}h2{margin:2.1em 0 .7em;padding-top:.7em;border-top:2px solid #c2c2c2;font-size:1.78rem}h3{font-size:1.25rem;margin-top:1.6em}a{color:#5d5d5d;text-underline-offset:.2em}.source{color:#646464;font:600 13px/1.5 monospace;letter-spacing:.11em}h1+p{font-size:1.22rem;margin:0 0 14px}h1+p+p{font-weight:600;margin:0 0 28px}li{margin:.36em 0}blockquote{margin:1.45em 0;padding:12px 20px;background:#f6f6f6;border-left:4px solid #757575;font-size:.94em}blockquote p{margin:0}.figure{margin:1.8rem 0 .55rem}img{width:100%;height:auto;display:block}p.caption{color:#585858;font-size:.92rem;line-height:1.5;margin:0 0 1.6em}p.caption em{font-style:normal}p.caption::first-line{font-weight:540}
+.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}tr:nth-child(even){background:#f7f7f7}th{background:#373737;color:white;text-align:left}th,td{padding:10px 14px;border-bottom:1px solid #d5d5d5;vertical-align:top}code{font-size:.94em;color:#555555}col{width:auto!important}
 @media(max-width:580px){html{font-size:16px}h1{font-size:clamp(1.75rem,8.4vw,2.2rem)}th,td{padding:8px}}
 @media print{html{font-size:11pt;background:#fff}body{padding:0}h2,h3,.figure{break-after:avoid}table,tr,.caption{break-inside:avoid}a{text-decoration:none}}
 </style></head><body><div class="source">NORTHSTAR &nbsp; / &nbsp; UNIT 01 &emsp; EDUCATIONAL MODEL</div><h1 id="nuclear-reactor-simulator">NUCLEAR REACTOR SIMULATOR</h1>
@@ -13,16 +13,23 @@ h1,h2,h3{color:#122b42;line-height:1.13;text-wrap:balance}h1{font-size:clamp(2.2
 </blockquote>
 <p class="figure"><img src="screenshots/control-room.jpg" alt="Manual mode showing the power and steam traces, reactor vessel, steam generator and model inputs" /></p>
 <p class="caption"><em>Figure 1. Initial conditions in manual mode. Fission power and steam output both read 50%, so the orange and blue traces overlap. The central view follows the primary coolant through the reactor vessel and steam generator.</em></p>
+<h2 id="coming-soon">Coming soon</h2>
+<p>Open the Coming soon tab in the control room to see what we plan to add.</p>
+<ul>
+<li>Engineering optimisation to compare steam output at a fixed heat input.</li>
+<li>A working steam turbine and generator model connected to the steam outlet.</li>
+<li>A step-up transformer to show how voltage and current change before electricity reaches the grid.</li>
+</ul>
 <h2 id="1-running-the-model">1. Running the model</h2>
 <ol type="1">
 <li>Extract the entire ZIP archive. Keep the files and the screenshots directory together.</li>
 <li>Open <strong>index.html</strong> in a current browser. The simulation starts in <strong>Manual mode</strong>. No installation, build step or web server is required.</li>
-<li>Select <strong>Pause</strong> to inspect the initial values. Select <strong>Resume</strong> to continue. The simulation clock also stops while the guide, event log or 3D viewer is open.</li>
+<li>Select <strong>Pause</strong> to inspect the initial values. Select <strong>Resume</strong> to continue. The simulation clock also stops while the guide, event log, 3D viewer or Coming soon tab is open.</li>
 <li>Select <strong>New session</strong> and then <strong>Manual mode</strong> to restore initial conditions and clear the event record.</li>
 </ol>
-<p>The simulator and illustrations work offline. Only the external references require a connection. On a narrow screen, scroll below the displays to reach the input panels.</p>
+<p>The simulator and illustrations work offline. Only the external references require a connection. On a narrow screen, scroll below the displays to reach the controls.</p>
 <h2 id="2-interpreting-the-measurements">2. Interpreting the measurements</h2>
-<p>The left panel plots the last 35 seconds of model time. The newest sample appears on the right at 0 s. The two traces share a 0–100% scale, but they represent different quantities. Initial history is filled with the starting values.</p>
+<p>The graph on the left plots the last 35 seconds of model time. The newest sample appears on the right at 0 s. The two traces share a 0–100% scale, but they represent different quantities. Initial history is filled with the starting values.</p>
 <div class="table"><table>
 <thead>
 <tr class="header">
@@ -240,7 +247,7 @@ h1,h2,h3{color:#122b42;line-height:1.13;text-wrap:balance}h1{font-size:clamp(2.2
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>index.html</code>, <code>console.css</code></td>
+<td><code>index.html</code>, <code>console.css</code>, <code>grid.svg</code></td>
 <td>Local entry point, layout and dialogue windows</td>
 </tr>
 <tr class="even">
@@ -252,7 +259,7 @@ h1,h2,h3{color:#122b42;line-height:1.13;text-wrap:balance}h1{font-size:clamp(2.2
 <td>Instrument displays, control bindings, time history and animation</td>
 </tr>
 <tr class="even">
-<td><code>explore.html</code>, <code>app.js</code></td>
+<td><code>explore.html</code>, <code>explore.css</code>, <code>app.js</code></td>
 <td>Rotatable hardware sections and neutron illustrations</td>
 </tr>
 <tr class="odd">
@@ -273,7 +280,7 @@ h1,h2,h3{color:#122b42;line-height:1.13;text-wrap:balance}h1{font-size:clamp(2.2
 <h3 id="troubleshooting">Troubleshooting</h3>
 <ul>
 <li><strong>Blank display or missing images.</strong> Extract the full folder before opening the HTML file. Check that the JavaScript and WebP files remain beside it.</li>
-<li><strong>The clock is stationary.</strong> Close open dialogues, return from the 3D viewer or select Resume. After a completed test, start a new session.</li>
+<li><strong>The clock is stationary.</strong> Close open dialogues, return to the control room or select Resume. After a completed test, start a new session.</li>
 <li><strong>Only one trace is visible.</strong> Check the numerical readouts. At equilibrium the two traces can overlap.</li>
 <li><strong>The README shows raw Markdown.</strong> Open <strong>README.html</strong> to view the formatted text and figures in a browser.</li>
 </ul>

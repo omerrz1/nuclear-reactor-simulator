@@ -23,13 +23,15 @@
     prev = performance.now(),
     timer = 0,
     best = 0;
-  const ice = "#8bcced",
-    mint = "#87cfbe",
+  const ice = "#eeeeee",
+    mint = "#ffffff",
+    coolant = "#8bcced",
+    feedColor = "#87cfbe",
     warm = "#f2bc77",
     red = "#ff9486",
-    white = "#effbff",
-    dim = "#95b7c7",
-    ink = "#05141e",
+    white = "#ffffff",
+    dim = "#bbbbbb",
+    ink = "#090909",
     pi = Math.PI;
   const mono = 'Consolas, "DejaVu Sans Mono", monospace',
     sans = 'Arial, "Liberation Sans", sans-serif';
@@ -147,62 +149,20 @@
     c.restore();
   }
   function led(x, y, col, size = 5) {
-    circ(x, y, size + 3, "#020810", "#506170");
-    if (col) {
-      glow(x, y, 4 * size, col, 0.47);
-      circ(x, y, size, col);
-      circ(x - 1, y - 1, size * 0.48, "#ffffffaa");
-    } else circ(x, y, size, "#34404a");
-  }
-  function panel(x, y, w, h, col = "#0a1d29") {
-    rect(x, y, w, h, grad(x, y, 0, h, col, "#020c13"), 5, "#375363", 1.5);
-    c.save();
-    c.globalAlpha = 0.21;
-    for (let j = y + 7; j < y + h; j += 4) rect(x, j, w, 1, "#02070c");
-    c.restore();
+    circ(x, y, size, col || "#333333", dim);
   }
   function key(x, y, w, h, str, on = false, color = mint, size = 18) {
-    rect(x, y, w, h, on ? "#a6d8e4" : "#213646", 3, on ? "#c0e4ed" : "#6d8494", 1);
-    text(str, x + w / 2, y + h / 2 + 1, size, on ? "#031d23" : white, "center", 700, sans, w - 10);
-  }
-  function header() {
-    rect(0, 0, 1600, 65, "#0c1f2d");
-    if (!mobile) {
-      text("NUCLEAR REACTOR SIMULATOR", 40, 32, 29, white, "left", 700, sans, 500);
-      rect(0, 65, 1600, 48, "#172e40");
-      text("PRESSURISED WATER REACTOR   /   PWR", 42, 89, 17, ice, "left", 600, mono);
-      text("Relative model values (%)  ·  Time (min:s)", 800, 89, 17, white, "center", 500, sans);
-      text("EDUCATIONAL MODEL   /   UNIT 01", 1559, 89, 16, dim, "right", 600, mono);
-    } else {
-      text("NUCLEAR REACTOR", 349, 23, 21, white);
-      text("SIMULATOR   /   PWR", 349, 47, 16, ice, "left", 600, mono);
-    }
-    key(618, 10, 130, 36, "Explore 3D", false, mint, 16);
-    key(761, 10, 91, 36, "Guide", false, mint, 16);
-    key(865, 10, 117, 36, muted ? "Sound off" : "Sound on", !muted, mint, 16);
-    key(995, 10, 107, 36, g.report ? "Results" : g.paused ? "Resume" : "Pause", g.paused, mint, 16);
-    key(1115, 10, 126, 36, "New session", false, mint, 16);
-    if (!mobile && document.fullscreenEnabled)
-      key(
-        1308,
-        22,
-        133,
-        36,
-        document.fullscreenElement ? "Exit full screen" : "Full screen",
-        false,
-        mint,
-        16,
-      );
+    rect(x, y, w, h, on ? white : "#111111", 0, on ? white : "#888888");
+    text(str, x + w / 2, y + h / 2 + 1, size, on ? ink : white, "center", 600, mono, w - 10);
   }
   function monitor(title, sign) {
     c = glass.getContext("2d");
-    panel(0, 0, 367, 417);
-    rect(0, 0, 367, 50, "#112f40");
-    rect(0, 48, 367, 2, "#315568");
+    c.clearRect(0, 0, 367, 417);
+    rect(20, 48, 326, 1, "#555555");
     text(title, 20, 25, 18, ice, "left", 700, mono);
     text(sign, 346, 25, 17, white, "right", 600, mono);
   }
-  function putMonitor(x, side) {
+  function putMonitor(x) {
     c = main;
     c.drawImage(glass, x, 154, 367, 417);
   }
@@ -211,7 +171,7 @@
     monitor("TRANSIENT RESPONSE", time(g.sec));
     text("Core thermal index", 20, 82, 20, white);
     text(pct(g.heat), 347, 82, 26, g.heat >= 80 ? red : white, "right", 600, mono);
-    rect(21, 105, 324, 10, "#304656");
+    rect(21, 105, 324, 10, "#464646");
     rect(21, 105, g.heat * 3.24, 10, g.heat >= 80 ? red : mint);
     rect(280, 99, 2, 22, warm);
     text("0", 21, 136, 14, dim, "left", 500, mono);
@@ -219,7 +179,7 @@
     text("100", 346, 136, 14, dim, "right", 500, mono);
     for (let [y, label, n, col] of [
       [171, "Fission power", g.power, warm],
-      [201, "Steam output", g.steam, ice],
+      [201, "Steam output", g.steam, coolant],
     ]) {
       rect(21, y - 2, 18, 4, col);
       text(label, 52, y, 18, white, "left", 500);
@@ -229,12 +189,12 @@
     for (let i = 0; i <= 4; i++) {
       let y = 266 + i * 28;
       text(String(100 - i * 25), 48, y, 13, dim, "right", 500, mono);
-      rect(58, y, 284, 1, "#2c4454");
+      rect(58, y, 284, 1, "#444444");
     }
-    for (let j = 0; j <= 7; j++) rect(58 + j * 40.55, 266, 1, 113, "#263f51");
+    for (let j = 0; j <= 7; j++) rect(58 + j * 40.55, 266, 1, 113, "#3f3f3f");
     for (let [k, col] of [
       [2, warm],
-      [1, ice],
+      [1, coolant],
     ]) {
       let q = g.graph.map((v, i) => [58 + i * 2.87, 378 - v[k] * 1.12]);
       line(q, col, 2.6);
@@ -243,7 +203,7 @@
     text("−35 s", 58, 398, 14, dim, "left", 500, mono);
     text("Time", 200, 398, 14, dim, "center", 500, sans);
     text("0 s", 345, 398, 14, dim, "right", 500, mono);
-    putMonitor(42, 1);
+    putMonitor(42);
   }
   function status() {
     if (g.trip)
@@ -260,16 +220,14 @@
   function rightPanel() {
     let m = missions[g.stage],
       hit = Math.abs(g.steam - m.goal) <= 5 && g.heat < 80;
-    monitor(g.shift ? "RESPONSE TEST" : "MODEL VARIABLES", g.shift ? g.stage + 1 + " / 3" : "PWR");
+    monitor(g.shift ? "RESPONSE TEST" : "OPERATING MODE", g.shift ? g.stage + 1 + " / 3" : "MANUAL");
     if (!g.shift) {
-      for (const [j, label, value] of [
-        [0, "Rod withdrawal", g.position],
-        [1, "Pump speed setting", g.rate],
-        [2, "Feedwater setting", g.feed],
-      ]) {
-        text(label, 21, 82 + 32 * j, 18, white, "left", 500);
-        text(pct(value), 346, 82 + 32 * j, 19, ice, "right", 600, mono);
-      }
+      text("Primary flow", 20, 85, 20);
+      text(pct(g.flow), 346, 85, 26, g.flow < 5 ? red : white, "right", 600, mono);
+      rect(21, 108, 324, 10, "#333333");
+      rect(21, 108, 3.24 * g.flow, 10, white);
+      text("0", 21, 139, 14, dim, "left", 500, mono);
+      text("100", 346, 139, 14, dim, "right", 500, mono);
       key(21, 176, 324, 48, "Run response test", false, ice, 18);
     } else {
       text(m.title, 20, 83, 20, white, "left", 600, sans, 230);
@@ -304,8 +262,8 @@
         600,
         mono,
       );
-      rect(21, 193, 324, 11, "#24414e", 4);
-      if (g.hold > 0.05) rect(21, 193, (324 * g.hold) / m.hold, 11, mint, 4);
+      rect(21, 193, 324, 11, "#414141", 0);
+      if (g.hold > 0.05) rect(21, 193, (324 * g.hold) / m.hold, 11, mint, 0);
       text(
         g.heat >= 80
           ? "Thermal index above limit"
@@ -320,13 +278,15 @@
         hit ? mint : warm,
       );
     }
-    rect(20, 248, 326, 1, "#345267");
-    text("PRIMARY FLOW", 21, 276, 16, dim, "left", 600, mono);
-    text(pct(g.flow), 346, 276, 24, g.flow < 5 ? red : ice, "right", 700, mono);
-    text("STEAM OUTPUT", 21, 316, 16, dim, "left", 600, mono);
-    text(pct(g.steam), 346, 316, 24, white, "right", 700, mono);
+    text("LATEST EVENT", 21, 265, 15, dim, "left", 600, mono);
+    const last = g.events[0];
+    text(time(last.at), 346, 265, 15, dim, "right", 500, mono);
+    const color = last.type === "alarm" ? red : last.type === "warn" ? warm : white;
+    const split = last.msg.length > 32 ? last.msg.lastIndexOf(" ", 32) : last.msg.length;
+    text(last.msg.slice(0, split), 21, 298, 18, color, "left", 500, sans, 324);
+    text(last.msg.slice(split + 1), 21, 321, 18, color, "left", 500, sans, 324);
     key(21, 350, 324, 42, "Event log   ·   " + g.events.length, false, mint, 17);
-    putMonitor(1191, -1);
+    putMonitor(1191);
   }
   const phase = [0, 0, 0, 0];
   function flow(path, col, rate, progress, w = 9, shell = true) {
@@ -371,16 +331,12 @@
     c.beginPath();
     c.rect(461, 133, 678, 444);
     c.clip();
-    panel(461, 133, 678, 444);
-    for (let i = 0; i < 29; i++) rect(461 + i * 25, 174, 1, 410, "#122835");
-    for (let i = 0; i < 17; i++) rect(461, 174 + i * 25, 678, 1, "#122835");
     const col = g.trip || g.heat >= 80 ? red : g.flow < 5 || g.lock || g.feed < 15 ? warm : mint;
-    rect(461, 133, 678, 43, "#0e2938");
     led(484, 154, col);
     text(status(), 501, 155, 17, col, "left", 700, mono);
-    text("PWR SECTION", 1118, 155, 16, ice, "right", 600, mono);
+    text("PWR  /  UNIT 01", 1118, 155, 16, ice, "right", 600, mono);
     glow(622, 379, 192, g.heat > 80 ? red : warm, 0.08 + g.heat * 0.0013);
-    glow(979, 373, 181, ice, 0.16);
+    glow(979, 373, 181, coolant, 0.16);
     let hot = g.heat > 80 ? red : warm;
     flow(
       [
@@ -391,7 +347,7 @@
         [491, 315],
         [535, 315],
       ],
-      ice,
+      coolant,
       g.flow,
       phase[0],
     );
@@ -421,7 +377,7 @@
         [1115, 281],
         [1061, 281],
       ],
-      mint,
+      feedColor,
       g.feed,
       phase[3],
       6,
@@ -433,7 +389,7 @@
     for (let i = -3; i <= 3; i++) {
       let x = 622 + i * 10.65;
       rect(x - 2.6, 282, 5.2, depth - 282, grad(x - 3, 0, 6, 0, "#051322", "#2f5269", "#09162b"));
-      rect(x - 2.4, depth - 5, 4.8, 5, mint);
+      rect(x - 2.4, depth - 5, 4.8, 5, feedColor);
     }
     glow(622, 406, 91, hot, g.heat / 170);
     c.save();
@@ -457,7 +413,7 @@
         [622, 493],
         [622, 462],
       ],
-      ice,
+      coolant,
       g.flow,
       phase[0],
       4,
@@ -492,7 +448,7 @@
       );
       flow(
         [...bend.slice(11), [979 + r, 486], [1053, 486]],
-        ice,
+        coolant,
         g.flow,
         phase[0] + i * 10,
         4,
@@ -507,17 +463,11 @@
       if (p < 0.63) circ(x, y, p * 3 + 0.8, null, "#a5f1ffbb", 1.35);
       else glow(x, y, 10, white, 0.44);
     }
-    // Flow readouts and legend
-    for (let [x, y, txt, val, color] of [
-      [801, 219, "POWER", g.power, warm],
-      [1078, 223, "STEAM", g.steam, white],
-      [798, 416, "FLOW", g.flow, ice],
-    ]) {
-      rect(x - 48, y - 29, 96, 60, "#06141ef5", 5, "#2b4956");
-      text(txt, x, y - 13, 14, dim, "center", 600, mono);
-      text(pct(val), x, y + 10, 23, color, "center", 700, mono);
+    if (g.shift) {
+      text("FLOW", 841, 401, 14, dim, "center", 600, mono);
+      text(pct(g.flow), 841, 425, 23, coolant, "center", 700, mono);
     }
-    text("FEED", 1093, 266, 14, mint, "center", 600, mono);
+    text("FEED", 1093, 266, 14, feedColor, "center", 600, mono);
     text("REACTOR", 622, 554, 17, white, "center", 600, mono);
     text("STEAM GENERATOR", 980, 554, 17, white, "center", 600, mono);
     for (let [x, n] of [
@@ -527,53 +477,26 @@
       let y = 526,
         run = g.pumps[n];
       circ(x, y, 22, "#030910", "#416070", 3);
-      circ(x, y, 17, "#152c37", run ? ice : "#696969", 1.5);
+      circ(x, y, 17, "#152c37", run ? coolant : "#696969", 1.5);
       c.save();
       c.translate(x, y);
       c.rotate(run ? g.sec * 4 : 0);
       for (let j = 0; j < 5; j++) {
         c.rotate((pi * 2) / 5);
-        rect(1, -2, 13, 5, run ? ice : "#727984", 2);
+        rect(1, -2, 13, 5, run ? coolant : "#727984", 0);
       }
       c.restore();
       circ(x, y, 5, "#091521");
-      text(n ? "B" : "A", x, y + 33, 14, run ? ice : dim, "center", 600, mono);
+      text(n ? "B" : "A", x, y + 33, 14, run ? coolant : dim, "center", 600, mono);
     }
     c.restore();
-  }
-  function rail() {
-    const last = g.events[0],
-      alert = g.trip || g.heat >= 80;
-    rect(410, 610, 780, 37, "#041018", 4, "#405468");
-    text("LOG", 432, 629, 16, dim, "left", 700, mono);
-    text(time(last.at), 480, 629, 16, ice, "left", 500, mono);
-    text(
-      last.msg,
-      556,
-      629,
-      17,
-      last.type === "alarm" ? red : last.type === "warn" ? warm : mint,
-      "left",
-      600,
-      mono,
-      612,
-    );
-    if (!mobile) {
-      text("EVENT RECORD", 42, 630, 16, dim, "left", 600, mono);
-      text("PWR    /    NORMALISED MODEL", 1559, 630, 16, dim, "right", 600, mono);
-    }
   }
   function toggler(x, y, i) {
     let run = g.pumps[i],
       locked = i && g.lock > 0;
-    rect(x - 39, y - 54, 78, 108, "#06111c", 9, "#7891a1", 2);
-    rect(x - 33, y - 48, 66, 96, grad(x, y - 48, 0, 96, "#010509", "#40505a", "#020811"), 8);
-    let yy = run ? y - 37 : y - 6;
-    rect(x - 28, yy + 4, 56, 45, "#05080d", 5);
-    rect(x - 28, yy, 56, 42, grad(x, yy, 0, 42, "#8d9fac", "#283943", "#16202a"), 6, "#9babb3");
-    for (let k = 0; k < 3; k++) rect(x - 19, yy + 20 + k * 6, 38, 2, "#0a1720");
-    rect(x - 18, yy + 8, 36, 5, run ? mint : locked ? red : "#455760", 2);
-    if (run) glow(x, yy + 10, 26, mint, 0.45);
+    rect(x - 30, y - 48, 60, 96, ink, 0, dim);
+    rect(x - 25, run ? y - 43 : y + 5, 50, 38, run ? white : "#555555");
+    rect(x - 13, run ? y - 25 : y + 23, 26, 2, ink);
     text(
       locked ? "FAULT" : run ? "ON" : "OFF",
       x,
@@ -586,27 +509,15 @@
     );
   }
   function slider(x, y, w, frac, col) {
-    rect(x - 12, y - 14, w + 24, 29, "#040d16", 7, "#496073");
     for (let j = 0; j <= 20; j++) {
       let xx = x + (w * j) / 20;
-      rect(xx - 1, y - 26, 2, j % 5 === 0 ? 10 : 5, "#9cb6c9");
+      rect(xx - 1, y - 26, 2, j % 5 === 0 ? 10 : 5, "#b6b6b6");
     }
-    rect(x, y - 3, w, 6, "#344451", 2);
-    if (frac > 0) rect(x, y - 3, w * frac, 6, col, 2);
+    rect(x, y - 3, w, 6, "#444444", 0);
+    if (frac > 0) rect(x, y - 3, w * frac, 6, col, 0);
     let xx = x + w * frac;
-    rect(xx - 19, y - 27, 40, 58, "#050912", 5, "#040c12");
-    rect(
-      xx - 19,
-      y - 29,
-      38,
-      52,
-      grad(0, y - 29, 0, 52, "#b1c5ca", "#5c7386", "#203441", "#566c78"),
-      5,
-      "#c3d0d2",
-    );
-    for (let j = -2; j <= 2; j++) rect(xx - 13, y + j * 8 - 4, 26, 2, "#122330");
-    rect(xx - 18, y - 5, 36, 5, col);
-    glow(xx, y - 2, 16, col, 0.47);
+    rect(xx - 9, y - 19, 18, 38, white, 0, ink, 2);
+    rect(xx - 1, y - 12, 2, 24, ink);
   }
   function desk() {
     for (let [x, w, name] of [
@@ -615,17 +526,7 @@
       [1058, 242, "FEEDWATER"],
       [1324, 167, "PROTECTION"],
     ]) {
-      rect(
-        x,
-        665,
-        w,
-        237,
-        grad(0, 665, 0, 237, "#253d50eb", "#142435fa", "#122232fa"),
-        7,
-        "#5b7183",
-      );
       text(name, x + w / 2, 691, 18, white, "center", 700, mono);
-      rect(x + 12, 709, w - 24, 1, "#526778");
     }
     for (let i = 0; i < 2; i++) {
       let x = 166 + i * 95;
@@ -633,12 +534,10 @@
       toggler(x, 803, i);
     }
     text("SPEED", 388, 735, 16, dim, "center", 600, mono);
-    rect(331, 751, 113, 51, "#061523", 4, "#465e70");
     text(pct(g.rate), 388, 777, 25, ice, "center", 700, mono);
     slider(330, 853, 116, (g.rate - 20) / 80, ice);
     text("FULLY IN", 528, 740, 16, dim, "left", 700, mono);
     text("FULLY OUT", 1006, 740, 16, dim, "right", 700, mono);
-    rect(684, 718, 169, 43, "#051421", 5, "#547384");
     text("OUT " + pct(g.position), 769, 740, 20, mint, "center", 700, mono);
     slider(547, 794, 442, g.rods / 100, mint);
     key(529, 844, 145, 39, "Lower  −5", false, mint, 17);
@@ -653,13 +552,11 @@
           [x + cos(a) * 55, y + sin(a) * 55],
           [x + cos(a) * 62, y + sin(a) * 62],
         ],
-        i <= g.feed / 5 ? ice : "#718297",
+        i <= g.feed / 5 ? ice : "#828282",
         3,
       );
     }
-    circ(x, y + 4, 51, "#030911");
-    circ(x, y, 49, grad(x - 40, y - 45, 80, 85, "#d7e2e7", "#48525b", "#1d2732", "#687883"));
-    circ(x, y, 41, grad(x - 30, y - 33, 60, 66, "#435669", "#0d1c27"), "#122130", 2);
+    circ(x, y, 48, ink, white, 2);
     let angle = pi * (0.75 + g.feed * 0.015);
     line(
       [
@@ -674,13 +571,9 @@
     key(1195, 846, 81, 37, "+10");
     let sx = 1407,
       sy = 777;
-    circ(sx, sy + 4, 59, "#020b14");
-    circ(sx, sy, 56, grad(sx, sy - 65, 0, 130, "#d9ae57", "#8f4b0c"));
-    circ(sx, sy, 48, "#27080a");
-    circ(sx, sy + 3, 44, "#680c0d");
-    if (g.trip) glow(sx, sy, 98, red, 0.65);
-    circ(sx, sy - 3, 42, grad(sx, sy - 49, 0, 90, "#ff9e82", "#ed332b", "#9b1416"), "#ffa688", 1);
-    text("TRIP", sx, sy - 2, 20, white, "center", 800);
+    circ(sx, sy, 53, ink, white, 2);
+    circ(sx, sy, 45, g.trip ? red : white);
+    text("TRIP", sx, sy, 20, ink, "center", 800, mono);
     key(
       1346,
       846,
@@ -694,18 +587,36 @@
   }
   const popup = $("popup"),
     content = $("content");
-  const tiles = [
-    // source rectangle on the desk, then destination on the narrow layout
-    [331, 0, 935, 65, 0, 0, 800, 76],
-    [438, 106, 724, 495, 0, 76, 800, 542],
-    [15, 118, 420, 487, 0, 618, 400, 462],
-    [1165, 118, 420, 487, 400, 618, 400, 462],
-    [400, 605, 800, 47, 0, 1080, 800, 52],
-    [487, 652, 559, 264, 0, 1132, 602, 286],
-    [1310, 652, 195, 264, 602, 1132, 198, 286],
-    [96, 652, 394, 264, 0, 1418, 486, 315],
-    [1045, 652, 265, 264, 486, 1418, 314, 315],
-  ];
+  // Render and hit-test from the same source and destination rectangles.
+  let tiles = [];
+  function arrange(w, h) {
+    if (mobile) return [
+      [438, 112, 724, 482, 0, 0, 800, 532],
+      [25, 138, 400, 454, 0, 532, 400, 454],
+      [1174, 138, 400, 454, 400, 532, 400, 454],
+      [487, 652, 559, 264, 0, 986, 602, 286],
+      [1310, 652, 195, 264, 602, 986, 198, 286],
+      [96, 652, 394, 264, 0, 1272, 486, 315],
+      [1045, 652, 265, 264, 486, 1272, 314, 315],
+    ];
+    const deskHeight = Math.min(h * .36, w * .19);
+    const top = h - deskHeight;
+    const fit = (x, y, width, height, left, span, bottom = false) => {
+      const available = bottom ? deskHeight : top;
+      const scale = Math.min(span / width, available / height);
+      return [x, y, width, height, left + (span - width * scale) / 2,
+        (bottom ? top : 0) + (available - height * scale) / 2, width * scale, height * scale];
+    };
+    return [
+      fit(26, 136, 400, 452, 0, w * .25),
+      fit(452, 128, 696, 456, w * .25, w * .50),
+      fit(1174, 136, 400, 452, w * .75, w * .25),
+      fit(96, 652, 394, 264, 0, w * .28, true),
+      fit(487, 652, 559, 264, w * .28, w * .38, true),
+      fit(1045, 652, 265, 264, w * .66, w * .19, true),
+      fit(1310, 652, 195, 264, w * .85, w * .15, true),
+    ];
+  }
   const areas = [];
   function control(id, label, x, y, w, h, click, range) {
     let b = document.createElement(range ? "input" : "button");
@@ -729,28 +640,30 @@
     return b;
   }
   function layout() {
-    mobile = window.innerWidth < 830 && window.innerHeight > window.innerWidth * 0.86;
+    if (stage.hidden) return;
+    mobile = window.innerHeight > window.innerWidth * 1.05 ||
+      (window.innerWidth < 830 && window.innerHeight > window.innerWidth * .86);
     stage.classList.toggle("mobile", mobile);
-    $("fullscreen").hidden = mobile || !document.fullscreenEnabled;
-    let W = mobile ? 800 : 1600,
-      H = mobile ? 1733 : 940;
+    $("fullscreen").hidden = !document.fullscreenEnabled;
+    $("fullscreen").textContent = document.fullscreenElement ? "Exit full screen" : "Full screen";
+    const W = mobile ? 800 : Math.max(1600, stage.clientWidth);
+    const H = mobile ? 1587 : Math.round(W * stage.clientHeight / stage.clientWidth);
     screen.width = W;
     screen.height = H;
-    stage.style.aspectRatio = W + " / " + H;
+    tiles = arrange(W, H);
+    stage.style.setProperty("--desk", (mobile ? 986 / H : 1 - Math.min(.36, W * .19 / H)) * 100 + "%");
     for (let a of areas) {
       let { x, y, w, h } = a;
-      if (mobile) {
-        let tile = tiles.find(
-          ([l, t, r, b]) =>
-            x + w / 2 >= l && x + w / 2 <= l + r && y + h / 2 >= t && y + h / 2 <= t + b,
-        );
-        if (!tile) continue;
-        let [l, t, r, b, dx, dy, dw, dh] = tile;
-        x = dx + ((x - l) * dw) / r;
-        y = dy + ((y - t) * dh) / b;
-        w *= dw / r;
-        h *= dh / b;
-      }
+      let tile = tiles.find(
+        ([l, t, r, b]) =>
+          x + w / 2 >= l && x + w / 2 <= l + r && y + h / 2 >= t && y + h / 2 <= t + b,
+      );
+      if (!tile) continue;
+      let [l, t, r, b, dx, dy, dw, dh] = tile;
+      x = dx + ((x - l) * dw) / r;
+      y = dy + ((y - t) * dh) / b;
+      w *= dw / r;
+      h *= dh / b;
       Object.assign(a.b.style, {
         left: (x / W) * 100 + "%",
         top: (y / H) * 100 + "%",
@@ -852,6 +765,8 @@
     g.paused = !g.paused;
   }
   function lab(open) {
+    if (stage.hidden) roadmap(false);
+    document.querySelector("header").inert = open;
     labOpen = open;
     $("lab").hidden = !open;
     stage.inert = open;
@@ -874,22 +789,31 @@
     prev = performance.now();
   }
   $("back").onclick = () => lab(false);
-  control("fullscreen", "Full screen", 1306, 19, 138, 43, async () => {
+  $("fullscreen").onclick = async () => {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
       else await document.documentElement.requestFullscreen();
     } catch {
       log("Full screen unavailable in this window.", "warn");
     }
-  });
-  control("explore", "Open the interactive 3D reactor", 617, 7, 133, 44, () => lab(true));
-  control("guide", "Model guide", 759, 7, 96, 44, guide);
-  control("sound", "Toggle sound", 863, 7, 121, 44, toggleSound);
-  control("pause", "Pause or resume", 993, 7, 111, 44, pause);
-  control("new", "New session", 1112, 7, 133, 44, menu);
+  };
+  $("explore").onclick = () => lab(true);
+  $("guide").onclick = guide;
+  $("sound").onclick = toggleSound;
+  $("pause").onclick = pause;
+  $("new").onclick = menu;
+  function roadmap(open) {
+    stage.hidden = $("tools").hidden = open;
+    $("roadmap").hidden = !open;
+    $("soon").setAttribute("aria-current", open ? "page" : "false");
+    $("room").setAttribute("aria-current", open ? "false" : "page");
+    prev = performance.now();
+    if (!open) layout();
+  }
+  $("soon").onclick = () => roadmap(true);
+  $("room").onclick = () => roadmap(false);
   control("shift", "Run response test", 1210, 323, 329, 61, shift);
   control("events", "Read event log", 1210, 503, 329, 53, events);
-  control("log", "Read announcements", 410, 609, 780, 40, events);
   for (let i = 0; i < 2; i++)
     control("pump" + i, "Switch pump " + (i ? "B" : "A"), 123 + i * 95, 719, 86, 172, () =>
       pump(i),
@@ -927,6 +851,7 @@
   window.addEventListener("keydown", (e) => {
     if (
       g.report ||
+      stage.hidden ||
       popup.open ||
       labOpen ||
       e.altKey ||
@@ -951,6 +876,9 @@
     prev = performance.now();
     if (document.hidden && volume) volume.gain.value = 0;
   });
+  function label(id, value) {
+    if ($(id).textContent !== value) $(id).textContent = value;
+  }
   function sync() {
     $("rods").value = g.rods;
     $("speed").value = g.rate;
@@ -971,6 +899,8 @@
       "speed",
     ])
       $(id).disabled = !!g.report;
+    label("sound", muted ? "Sound off" : "Sound on");
+    label("pause", g.report ? "Results" : g.paused ? "Resume" : "Pause");
     $("sound").setAttribute("aria-pressed", !muted);
     $("pause").setAttribute("aria-pressed", g.paused);
     for (let i = 0; i < 2; i++) $("pump" + i).setAttribute("aria-pressed", g.pumps[i]);
@@ -980,27 +910,17 @@
     }
   }
   function draw() {
-    main.fillStyle = "#101e2a";
-    main.fillRect(0, 0, 1600, 940);
-    for (let [x, width] of [
-      [30, 391],
-      [449, 702],
-      [1179, 391],
-    ])
-      rect(x, 122, width, 468, "#1e3343", 4, "#465e70");
-    rect(0, 651, 1600, 289, "#213342");
-    header();
+    main.clearRect(0, 0, 1600, 940);
     telemetry();
     rightPanel();
     centerDisplay();
-    rail();
     desk();
     if (g.paused || g.report) {
-      rect(566, 316, 468, 78, "#02101cf2", 8, "#71dbe5", 2);
+      rect(566, 316, 468, 78, "#101010f2", 0, "#dbdbdb", 2);
       text(g.report ? "TEST ENDED" : "SIMULATION PAUSED", 800, 355, 28, white, "center", 700, mono);
     }
-    if (!mobile) out.drawImage(master, 0, 0);
-    else for (let a of tiles) out.drawImage(master, ...a);
+    out.clearRect(0, 0, screen.width, screen.height);
+    for (let a of tiles) out.drawImage(master, ...a);
     sync();
   }
   function frame(now) {
@@ -1010,7 +930,7 @@
       return;
     }
     prev = now;
-    const live = !document.hidden && !labOpen && !popup.open && !g.paused && !g.report;
+    const live = !stage.hidden && !document.hidden && !labOpen && !popup.open && !g.paused && !g.report;
     if (volume) {
       volume.gain.setTargetAtTime(live && !muted ? 0.025 : 0, audio.currentTime, 0.06);
       drone.frequency.value = 44 + g.flow * 0.17;
@@ -1022,10 +942,11 @@
       phase[2] = (phase[2] + dt * g.steam * 1.24) % (236 * 8);
       phase[3] = (phase[3] + dt * g.feed * 0.81) % 32;
     }
-    if (!labOpen && !document.hidden) draw();
+    if (!stage.hidden && !labOpen && !document.hidden) draw();
     if (g.report && g.report !== displayReport) report();
     requestAnimationFrame(frame);
   }
+  document.addEventListener("fullscreenchange", layout);
   window.addEventListener("resize", layout);
   layout();
   const assets = {};

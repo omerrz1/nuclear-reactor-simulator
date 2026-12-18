@@ -7,16 +7,41 @@
     <link rel="stylesheet" href="console.css" />
   </head>
   <body>
+    <header>
+      <strong>Nuclear reactor simulator</strong>
+      <nav aria-label="Simulator views">
+        <button id="room" aria-current="page" aria-controls="stage">Control room</button>
+        <button id="explore">Explore 3D</button>
+        <button id="soon" aria-controls="roadmap">Coming soon</button>
+      </nav>
+      <div id="tools">
+        <button id="guide">Guide</button>
+        <button id="sound">Sound off</button>
+        <button id="pause">Pause</button>
+        <button id="new">New session</button>
+        <button id="fullscreen">Full screen</button>
+      </div>
+    </header>
     <main id="stage">
       <canvas
         id="screen"
         width="1600"
         height="940"
-        aria-label="Nuclear reactor simulator. Three live displays above the operator desk."
+        aria-label="Nuclear reactor simulator. Reactor cutaway, live measurements, event history and controls."
       ></canvas>
       <div id="actions"></div>
       <p id="load">Starting the control room…</p>
     </main>
+    <section id="roadmap" hidden aria-labelledby="plans">
+      <small>PWR / DEVELOPMENT PLAN</small>
+      <h1 id="plans">Coming soon</h1>
+      <p>These additions are planned for the simulator. Your session is on hold while you read.</p>
+      <ol>
+        <li><h2>Engineering optimisation</h2>Compare operating settings to see how much steam the model produces for the same heat input.</li>
+        <li><h2>Steam turbine and generator</h2>Connect the steam outlet to a working turbine model and follow the shaft as it drives an electrical generator.</li>
+        <li><h2>Electrical transformer</h2>Follow the generator output through a step-up transformer and see how voltage and current change on the way to the grid.</li>
+      </ol>
+    </section>
     <dialog id="popup"><div id="content"></div></dialog>
     <div id="lab" hidden>
       <button id="back">Return to control room</button
